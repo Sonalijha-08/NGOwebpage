@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Inamigos Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920') center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .donate-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .donation-form-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .payment-info-card {
+            background: var(--dark-blue);
+            color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .payment-info-card h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .qr-code {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .qr-code img {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .payment-details p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .payment-details strong {
+            color: var(--primary-saffron);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .amount-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .amount-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .amount-btn.active, .amount-btn:hover {
+            border-color: var(--secondary-green);
+            background: var(--secondary-green);
+            color: var(--white);
+        }
+
+        .impact-statement {
+            margin-top: 50px;
+            padding: 30px;
+            background: var(--light-bg);
+            border-left: 5px solid var(--primary-saffron);
+            border-radius: 0 12px 12px 0;
+        }
+
+        @media (max-width: 992px) {
+            .donate-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">INAMIGOS</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="volunteer.html">Volunteer</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                <div class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Make a Difference</h1>
+                <p>Your contribution can change a life today.</p>
+            </div>
+        </section>
+
+        <section class="donate-section section-padding">
+            <div class="container">
+                <div class="donate-container">
+                    <div class="donation-form-card">
+                        <div class="section-title">
+                            <h2>Contribution Details</h2>
+                        </div>
+                        <form id="donationForm">
+                            <div class="form-group">
+                                <label>Select Amount (INR)</label>
+                                <div class="amount-selector">
+                                    <button type="button" class="amount-btn" data-amount="500">₹500</button>
+                                    <button type="button" class="amount-btn" data-amount="1000">₹1000</button>
+                                    <button type="button" class="amount-btn active" data-amount="2500">₹2500</button>
+                                    <button type="button" class="amount-btn" data-amount="5000">₹5000</button>
+                                </div>
+                                <input type="number" id="customAmount" placeholder="Or enter custom amount">
+                            </div>
+
+                            <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Donation For</label>
+                                <select>
+                                    <option>General Support</option>
+                                    <option>Project Shiksha (Education)</option>
+                                    <option>Aarogya Connect (Health)</option>
+                                    <option>Green Earth Initiative</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px; font-size: 1.1rem;">Proceed to Donate</button>
+                        </form>
+
+                        <div class="impact-statement">
+                            <h4><i class="fas fa-info-circle"></i> Your Impact</h4>
+                            <p id="impactText">A donation of ₹2500 can provide educational kits for 5 children for an entire year.</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-info-card">
+                        <h3>Bank & UPI Details</h3>
+                        <div class="qr-code">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=inamigos@bank&pn=Inamigos%20Foundation&cu=INR" alt="UPI QR Code">
+                            <p style="color: #333; margin-top: 10px; font-weight: 700; font-size: 0.8rem;">Scan to pay via any UPI App</p>
+                        </div>
+                        <div class="payment-details">
+                            <p><span>Bank Name:</span> <strong>HDFC Bank</strong></p>
+                            <p><span>A/c Name:</span> <strong>Inamigos Foundation</strong></p>
+                            <p><span>A/c Number:</span> <strong>50200012345678</strong></p>
+                            <p><span>IFSC Code:</span> <strong>HDFC0001234</strong></p>
+                            <p><span>UPI ID:</span> <strong>inamigos@hdfcbank</strong></p>
+                        </div>
+                        <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.8;">* All donations are tax-exempt under section 80G of the Income Tax Act.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>INAMIGOS</h3>
+                    <p>Empowering lives and building a better future through community-driven initiatives and sustainable social growth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 626 730 9902</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> inamigosfoundation@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Inamigos Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const amountBtns = document.querySelectorAll('.amount-btn');
+        const customAmount = document.getElementById('customAmount');
+        const impactText = document.getElementById('impactText');
+
+        const impacts = {
+            500: "A donation of ₹500 can provide healthy meals for a child for a week.",
+            1000: "A donation of ₹1000 can cover basic medical checkups for 3 elderly citizens.",
+            2500: "A donation of ₹2500 can provide educational kits for 5 children for an entire year.",
+            5000: "A donation of ₹5000 can support a vocational training course for one youth."
+        };
+
+        amountBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                amountBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                customAmount.value = '';
+                const amount = btn.dataset.amount;
+                impactText.innerText = impacts[amount] || "Your contribution will be used where it is needed the most.";
+            });
+        });
+
+        customAmount.addEventListener('input', () => {
+            amountBtns.forEach(b => b.classList.remove('active'));
+            impactText.innerText = "Your contribution will be used where it is needed the most.";
+        });
+
+        const donationForm = document.getElementById('donationForm');
+        if (donationForm) {
+            donationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formCard = this.parentElement;
+                formCard.innerHTML = `
+                    <div class="text-center" style="padding: 40px 0;">
+                        <i class="fas fa-heart" style="font-size: 5rem; color: #e74c3c; margin-bottom: 20px;"></i>
+                        <h2 style="margin-bottom: 15px;">Thank You for Your Support!</h2>
+                        <p style="font-size: 1.2rem; color: var(--text-muted);">Your generous contribution will help us make a significant impact. We will process your donation shortly!</p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 30px;">Back to Home</a>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

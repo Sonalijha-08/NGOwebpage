@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer | Inamigos Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920') center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 40px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            background: var(--secondary-green);
+            color: var(--white);
+        }
+
+        .benefit-card i {
+            font-size: 3rem;
+            color: var(--primary-saffron);
+            margin-bottom: 20px;
+        }
+
+        .benefit-card:hover i {
+            color: var(--white);
+        }
+
+        .volunteer-form-container {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+
+        .form-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonials-section {
+            padding: 80px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card i {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: rgba(230, 126, 34, 0.1);
+        }
+
+        .volunteer-info {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .volunteer-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">INAMIGOS</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="volunteer.html">Volunteer</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                <div class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Join Our Community</h1>
+                <p>Be the change you wish to see in the world.</p>
+            </div>
+        </section>
+
+        <section class="benefits-section section-padding">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Why Volunteer With Us?</h2>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Personal Growth</h3>
+                        <p>Develop new skills, gain confidence, and see the world from a different perspective.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Build Connections</h3>
+                        <p>Meet like-minded individuals and build lasting friendships with fellow change-makers.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-award"></i>
+                        <h3>Make an Impact</h3>
+                        <p>Contribute directly to projects that improve lives and protect our environment.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Recognition</h3>
+                        <p>Receive certificates and recommendations for your dedication and hard work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="volunteer-form-container">
+            <div class="container">
+                <div class="form-card">
+                    <div class="section-title text-center">
+                        <h2>Volunteer Signup</h2>
+                        <p>Fill out the form below and we'll get in touch with you soon.</p>
+                    </div>
+                    <form id="volunteerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Area of Interest</label>
+                            <select>
+                                <option>Education / Teaching</option>
+                                <option>Healthcare Support</option>
+                                <option>Environmental Conservation</option>
+                                <option>Social Media & Marketing</option>
+                                <option>Event Management</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Why do you want to join us?</label>
+                            <textarea rows="4" placeholder="Tell us about your motivation..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Volunteer Stories</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"Volunteering with Inamigos has been the most rewarding experience of my life. Seeing the smiles on the faces of the children I taught is something I'll never forget."</p>
+                        <div class="volunteer-info">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100" alt="Volunteer">
+                            <div>
+                                <strong>Emily Watson</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Volunteer Teacher</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"The team at Inamigos is incredibly supportive. I've learned so much about community health and management while working on Project Aarogya."</p>
+                        <div class="volunteer-info">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" alt="Volunteer">
+                            <div>
+                                <strong>Rahul Mehta</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Health Coordinator</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"I joined for the cause, but I stayed for the friends I made. Inamigos truly lives up to its name. It's a family committed to growth."</p>
+                        <div class="volunteer-info">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Volunteer">
+                            <div>
+                                <strong>Sophia Garcia</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Marketing Volunteer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>INAMIGOS</h3>
+                    <p>Empowering lives and building a better future through community-driven initiatives and sustainable social growth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 626 730 9902</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> inamigosfoundation@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Inamigos Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const volunteerForm = document.getElementById('volunteerForm');
+        if (volunteerForm) {
+            volunteerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formCard = this.parentElement;
+                formCard.innerHTML = `
+                    <div class="text-center" style="padding: 40px 0;">
+                        <i class="fas fa-check-circle" style="font-size: 5rem; color: var(--primary-green); margin-bottom: 20px;"></i>
+                        <h2 style="margin-bottom: 15px;">Thank You!</h2>
+                        <p style="font-size: 1.2rem; color: var(--text-muted);">Your application has been submitted successfully. We will contact you soon!</p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 30px;">Back to Home</a>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

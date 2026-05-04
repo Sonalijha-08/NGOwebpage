@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | Inamigos Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920') center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .filter-btns {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            margin: 0 10px;
+            border-radius: 50px;
+            border: 2px solid var(--secondary-green);
+            background: transparent;
+            color: var(--secondary-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary-green);
+            color: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            height: 250px;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--primary-saffron);
+            color: var(--white);
+        }
+
+        .status-badge.completed {
+            background: var(--accent-blue);
+        }
+
+        .project-details {
+            padding: 30px;
+        }
+
+        .project-details h3 {
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .project-meta span i {
+            margin-right: 5px;
+            color: var(--primary-saffron);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">INAMIGOS</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="volunteer.html">Volunteer</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                <div class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Our Projects</h1>
+                <p>Transparent and impactful initiatives making a real difference.</p>
+            </div>
+        </section>
+
+        <section class="projects-section section-padding">
+            <div class="container">
+                <div class="filter-btns">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project: Food -->
+                    <div class="project-card" data-category="ongoing">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&q=80&w=800" alt="Project Seva - Indian Food Security">
+                            <span class="status-badge">Ongoing</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>Project Seva (Food)</h3>
+                            <p>Combatting hunger through daily distribution of nutritious meals to the homeless and underprivileged Indian families across major cities.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Pan India</span>
+                                <span><i class="fas fa-utensils"></i> Food Security</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: Child -->
+                    <div class="project-card" data-category="ongoing">
+                        <div class="project-image">
+                            <img src="assets/images/education.png" alt="Project Bachpanshala - Indian Child Education Photograph">
+                            <span class="status-badge">Ongoing</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>Project Bachpanshala (Child)</h3>
+                            <p>Providing formal and informal education, bridge courses, and essential learning kits to Indian children in urban slums and rural areas.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-graduation-cap"></i> Child Education</span>
+                                <span><i class="fas fa-users"></i> 500+ Children</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: Women -->
+                    <div class="project-card" data-category="ongoing">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1589139011550-41fd2113b942?auto=format&fit=crop&q=80&w=800" alt="Project Udaan - Indian Women Empowerment">
+                            <span class="status-badge">Ongoing</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>Project Udaan (Women)</h3>
+                            <p>Empowering Indian women through vocational training, financial literacy, and self-help group formation for sustainable livelihoods.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-female"></i> Women Empowerment</span>
+                                <span><i class="fas fa-chart-line"></i> 200+ Women</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: Animal -->
+                    <div class="project-card" data-category="ongoing">
+                        <div class="project-image">
+                            <img src="assets/images/environment.png" alt="Project Jeev - Indian Animal Welfare">
+                            <span class="status-badge">Ongoing</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>Project Jeev (Animal)</h3>
+                            <p>A dedicated rescue and rehabilitation program for stray animals in India, providing medical care and advocating for animal rights.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-paw"></i> Animal Welfare</span>
+                                <span><i class="fas fa-ambulance"></i> Rescue Ops</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: World Water Day -->
+                    <div class="project-card" data-category="completed">
+                        <div class="project-image">
+                            <img src="assets/images/water.png" alt="World Water Day India">
+                            <span class="status-badge completed">Special Event</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>World Water Day</h3>
+                            <p>Implemented sustainable water harvesting solutions and conducted awareness drives in drought-prone regions of rural Chhattisgarh.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-tint"></i> Water Security</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Chhattisgarh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: Women in Science -->
+                    <div class="project-card" data-category="ongoing">
+                        <div class="project-image">
+                            <img src="assets/images/women_science.png" alt="Women in Science India">
+                            <span class="status-badge">Ongoing</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>Women in Science</h3>
+                            <p>Encouraging young Indian girls to pursue careers in STEM through mentorship, scholarships, and access to modern lab facilities.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-flask"></i> STEM Education</span>
+                                <span><i class="fas fa-user-graduate"></i> 200+ Girls</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: World Happiness Day -->
+                    <div class="project-card" data-category="completed">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&q=80&w=800" alt="World Happiness Day">
+                            <span class="status-badge completed">Special Event</span>
+                        </div>
+                        <div class="project-details">
+                            <h3>World Happiness Day</h3>
+                            <p>A community-wide celebration focused on mental well-being, art therapy, and spreading joy to elderly and orphanages.</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-smile"></i> Community Well-being</span>
+                                <span><i class="fas fa-users"></i> 1000+ Impacted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>INAMIGOS</h3>
+                    <p>Empowering lives and building a better future through community-driven initiatives and sustainable social growth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="volunteer.html">Volunteer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh - 495555</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 626 730 9902</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> inamigosfoundation@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Inamigos Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Project filtering logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
